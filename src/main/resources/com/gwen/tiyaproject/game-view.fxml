@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.effect.DropShadow?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gwen.tiyaproject.GameView"
+            style="-fx-background-color: linear-gradient(to bottom, #1e272e, #0f1418);">
+
+    <top>
+        <VBox alignment="CENTER" spacing="8">
+            <padding>
+                <Insets top="25" bottom="15"/>
+            </padding>
+            <Label text="TOWER OF HANOI NI TIYA"
+                   style="-fx-font-size: 42px; -fx-font-family: 'Arial Black'; -fx-text-fill: linear-gradient(to bottom, #ffe259, #ffa751); -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 10, 0, 0, 4);"/>
+            <HBox alignment="CENTER" spacing="50">
+                <Label fx:id="moveLabel" text="Moves: 0"
+                       style="-fx-font-size: 18px; -fx-text-fill: #ecf0f1; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 4, 0, 0, 1);"/>
+                <Label fx:id="timerLabel" text="Time Left: 01:00"
+                       style="-fx-font-size: 18px; -fx-text-fill: #ff4d4d; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 4, 0, 0, 1);"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="gameContainer">
+            <padding>
+                <Insets left="20" right="20" top="10" bottom="10"/>
+            </padding>
+
+            <HBox alignment="CENTER" spacing="40"
+                  style="-fx-background-color: linear-gradient(to bottom, #2c3e50, #1a252f); -fx-border-color: #34495e; -fx-border-width: 4; -fx-border-radius: 18; -fx-background-radius: 18;">
+                <effect>
+                    <DropShadow radius="20.0" color="black" offsetY="10.0"/>
+                </effect>
+
+                <VBox alignment="CENTER" spacing="8">
+                    <Label text="START (A)"
+                           style="-fx-text-fill: #2ecc71; -fx-font-weight: bold; -fx-font-size: 15px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 3, 0, 0, 1);"/>
+                    <Pane fx:id="towerA" onMouseClicked="#onTowerAClicked" prefWidth="210" prefHeight="360" style="-fx-cursor: hand;"/>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="8">
+                    <Label text="AUX (B)"
+                           style="-fx-text-fill: #bdc3c7; -fx-font-weight: bold; -fx-font-size: 15px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 3, 0, 0, 1);"/>
+                    <Pane fx:id="towerB" onMouseClicked="#onTowerBClicked" prefWidth="210" prefHeight="360" style="-fx-cursor: hand;"/>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="8">
+                    <Label text="END POINT (C)"
+                           style="-fx-text-fill: #f39c12; -fx-font-weight: bold; -fx-font-size: 15px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 3, 0, 0, 1);"/>
+                    <Pane fx:id="towerC" onMouseClicked="#onTowerCClicked" prefWidth="210" prefHeight="360" style="-fx-cursor: hand;"/>
+                </VBox>
+
+            </HBox>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" spacing="20">
+            <padding>
+                <Insets top="20" bottom="30"/>
+            </padding>
+
+            <Button fx:id="addButton" text="Add Disk"
+                    style="-fx-background-color: linear-gradient(to bottom, #3498db, #2980b9); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 12 24; -fx-background-radius: 10; -fx-cursor: hand;">
+                <effect>
+                    <DropShadow radius="5.0" color="black" offsetY="3.0"/>
+                </effect>
+            </Button>
+
+            <Button fx:id="deleteButton" text="Delete Disk"
+                    style="-fx-background-color: linear-gradient(to bottom, #e74c3c, #c0392b); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 12 24; -fx-background-radius: 10; -fx-cursor: hand;">
+                <effect>
+                    <DropShadow radius="5.0" color="black" offsetY="3.0"/>
+                </effect>
+            </Button>
+
+            <Button fx:id="restartButton" text="Restart"
+                    style="-fx-background-color: linear-gradient(to bottom, #e67e22, #d35400); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 12 24; -fx-background-radius: 10; -fx-cursor: hand;">
+                <effect>
+                    <DropShadow radius="5.0" color="black" offsetY="3.0"/>
+                </effect>
+            </Button>
+
+            <Button fx:id="startButton" text="START GAME"
+                    style="-fx-background-color: linear-gradient(to bottom, #2ecc71, #27ae60); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 12 30; -fx-background-radius: 10; -fx-cursor: hand;">
+                <effect>
+                    <DropShadow radius="8.0" color="black" offsetY="4.0"/>
+                </effect>
+            </Button>
+        </HBox>
+    </bottom>
+
+</BorderPane>
